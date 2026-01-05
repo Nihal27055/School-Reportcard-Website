@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .menu-item span {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .report-card {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .report-card h3 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .report-card-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .report-card-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-card-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .report-card-value {
+            color: #333;
+        }
+
+        .marks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen">
+            <h1>School Management System</h1>
+            <div class="form-group">
+                <label for="password">Enter Teacher Password or Student Password:</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="authenticate()">Login</button>
+            <div id="loginError" class="error hidden"></div>
+        </div>
+
+        <!-- Teacher Menu -->
+        <div id="teacherMenu" class="hidden">
+            <h1>Teacher Portal</h1>
+            <div class="warning">
+                -------WARNING YOUR MISTAKE WILL BE REST ALL REPORT_CARDS , BE CAREFULL--------
+            </div>
+            <div class="menu">
+                <div class="menu-item" onclick="showAddStudent()">
+                    <span>1. Add New Student</span>
+                </div>
+                <div class="menu-item" onclick="showAddMarks()">
+                    <span>2. Add Marks to Student</span>
+                </div>
+                <div class="menu-item" onclick="showViewReportCard()">
+                    <span>3. View Student Report Card</span>
+                </div>
+                <div class="menu-item" onclick="showAllStudents()">
+                    <span>4. View All Students</span>
+                </div>
+                <div class="menu-item" onclick="logout()">
+                    <span>5. Exit</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Menu -->
+        <div id="studentMenu" class="hidden">
+            <h1>Student Portal</h1>
+            <div class="menu">
+                <div class="menu-item" onclick="showViewReportCard()">
+                    <span>1. View Student Report Card</span>
+                </div>
+                <div class="menu-item" onclick="logout()">
+                    <span>2. Exit</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Student Form -->
+        <div id="addStudentForm" class="hidden">
+            <h2>Add New Student</h2>
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter student name">
+            </div>
+            <div class="form-group">
+                <label for="rollNumber">Roll Number:</label>
+                <input type="number" id="rollNumber" placeholder="Enter roll number">
+            </div>
+            <div class="form-group">
+                <label for="studentClass">Class:</label>
+                <input type="number" id="studentClass" placeholder="Enter class">
+            </div>
+            <button class="btn" onclick="addStudent()">Add Student</button>
+            <button class="btn back-btn" onclick="backToTeacherMenu()">Back</button>
+            <div id="addStudentError" class="error hidden"></div>
+            <div id="addStudentSuccess" class="success hidden"></div>
+        </div>
+
+        <!-- Add Marks Form -->
+        <div id="addMarksForm" class="hidden">
+            <h2>Add Marks to Student</h2>
+            <div class="form-group">
+                <label for="marksRollNumber">Enter Roll Number:</label>
+                <input type="number" id="marksRollNumber" placeholder="Enter roll number">
+            </div>
+            <div class="marks-grid">
+                <div class="form-group">
+                    <label for="englishMarks">English:</label>
+                    <input type="number" id="englishMarks" placeholder="Enter marks" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="scienceMarks">Science:</label>
+                    <input type="number" id="scienceMarks" placeholder="Enter marks" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="malayalamMarks">Malayalam:</label>
+                    <input type="number" id="malayalamMarks" placeholder="Enter marks" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="historyMarks">History:</label>
+                    <input type="number" id="historyMarks" placeholder="Enter marks" min="0" max="100">
+                </div>
+            </div>
+            <button class="btn" onclick="addMarks()">Add Marks</button>
+            <button class="btn back-btn" onclick="backToTeacherMenu()">Back</button>
+            <div id="addMarksError" class="error hidden"></div>
+            <div id="addMarksSuccess" class="success hidden"></div>
+        </div>
+
+        <!-- View Report Card Form -->
+        <div id="viewReportCardForm" class="hidden">
+            <h2>View Student Report Card</h2>
+            <div class="form-group">
+                <label for="viewRollNumber">Enter Roll Number:</label>
+                <input type="number" id="viewRollNumber" placeholder="Enter roll number">
+            </div>
+            <button class="btn" onclick="viewReportCard()">View Report Card</button>
+            <button class="btn back-btn" id="backToMenuBtn" onclick="backToMenu()">Back</button>
+            <div id="viewReportCardError" class="error hidden"></div>
+            <div id="reportCardDisplay"></div>
+        </div>
+
+        <!-- View All Students -->
+        <div id="viewAllStudents" class="hidden">
+            <h2>All Students</h2>
+            <button class="btn back-btn" onclick="backToTeacherMenu()">Back</button>
+            <div id="allStudentsDisplay"></div>
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const STUDENT_PASS = 1234;
+        const TEACHER_PASS = 4321;
+        let currentUser = null; // 'teacher' or 'student'
+
+        // Student Class
+        class Student {
+            constructor(Name, Roll_Num, Class) {
+                this.Name = Name;
+                this.Roll_Num = Roll_Num;
+                this.Class = Class;
+                this.subject = {};
+                this.Mark = null;
+            }
+
+            Report_Card() {
+                return {
+                    name: this.Name,
+                    rollNum: this.Roll_Num,
+                    class: this.Class,
+                    subjects: this.subject,
+                    grade: this.Mark
+                };
+            }
+        }
+
+        // School Class
+        class School {
+            constructor() {
+                this.students = [];
+            }
+
+            add_student(student) {
+                this.students.push(student);
+            }
+
+            find_student(roll) {
+                for (let i = 0; i < this.students.length; i++) {
+                    if (this.students[i].Roll_Num === roll) {
+                        return this.students[i];
+                    }
+                }
+                return null;
+            }
+
+            view_all_students() {
+                return this.students;
+            }
+        }
+
+        // Initialize School
+        const school = new School();
+
+        // Helper Functions
+        function average(English, Science, Malayalam, History) {
+            return (English + Science + Malayalam + History) / 4;
+        }
+
+        function calculate_grade(avg) {
+            if (avg >= 90) {
+                return "A";
+            } else if (avg >= 75) {
+                return "B";
+            } else if (avg >= 60) {
+                return "C";
+            } else {
+                return "D";
+            }
+        }
+
+        function add_marks(student, english, science, malayalam, history) {
+            student.subject["English"] = english;
+            student.subject["Science"] = science;
+            student.subject["Malayalam"] = malayalam;
+            student.subject["History"] = history;
+
+            const avg = average(english, science, malayalam, history);
+            student.Mark = calculate_grade(avg);
+        }
+
+        // Authentication
+        function authenticate() {
+            const passwordInput = document.getElementById('password');
+            const password = parseInt(passwordInput.value);
+            const errorDiv = document.getElementById('loginError');
+
+            if (isNaN(password)) {
+                errorDiv.textContent = "Please enter a valid number.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (password === TEACHER_PASS) {
+                currentUser = 'teacher';
+                showScreen('teacherMenu');
+                passwordInput.value = '';
+                errorDiv.classList.add('hidden');
+            } else if (password === STUDENT_PASS) {
+                currentUser = 'student';
+                showScreen('studentMenu');
+                passwordInput.value = '';
+                errorDiv.classList.add('hidden');
+            } else {
+                errorDiv.textContent = "Invalid password. Please try again.";
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        // Screen Management
+        function showScreen(screenId) {
+            const screens = ['loginScreen', 'teacherMenu', 'studentMenu', 'addStudentForm', 
+                           'addMarksForm', 'viewReportCardForm', 'viewAllStudents'];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function logout() {
+            currentUser = null;
+            showScreen('loginScreen');
+            clearAllMessages();
+        }
+
+        function backToTeacherMenu() {
+            showScreen('teacherMenu');
+            clearAllMessages();
+        }
+
+        function backToMenu() {
+            if (currentUser === 'teacher') {
+                showScreen('teacherMenu');
+            } else {
+                showScreen('studentMenu');
+            }
+            clearAllMessages();
+        }
+
+        function clearAllMessages() {
+            const errorDivs = document.querySelectorAll('.error, .success');
+            errorDivs.forEach(div => {
+                div.classList.add('hidden');
+                div.textContent = '';
+            });
+            document.getElementById('reportCardDisplay').innerHTML = '';
+            document.getElementById('allStudentsDisplay').innerHTML = '';
+        }
+
+        // Teacher Functions
+        function showAddStudent() {
+            showScreen('addStudentForm');
+            document.getElementById('studentName').value = '';
+            document.getElementById('rollNumber').value = '';
+            document.getElementById('studentClass').value = '';
+        }
+
+        function addStudent() {
+            const name = document.getElementById('studentName').value.trim();
+            const rollNum = parseInt(document.getElementById('rollNumber').value);
+            const cls = parseInt(document.getElementById('studentClass').value);
+            const errorDiv = document.getElementById('addStudentError');
+            const successDiv = document.getElementById('addStudentSuccess');
+
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+
+            if (!name) {
+                errorDiv.textContent = "Please enter student name.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (isNaN(rollNum)) {
+                errorDiv.textContent = "Choose numbers only for Roll Number.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (isNaN(cls)) {
+                errorDiv.textContent = "Choose numbers only for Class.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            // Check if student already exists
+            if (school.find_student(rollNum) !== null) {
+                errorDiv.textContent = "Student with this Roll Number already exists.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const student = new Student(name, rollNum, cls);
+            school.add_student(student);
+            successDiv.textContent = "Student added.";
+            successDiv.classList.remove('hidden');
+
+            // Clear form
+            document.getElementById('studentName').value = '';
+            document.getElementById('rollNumber').value = '';
+            document.getElementById('studentClass').value = '';
+        }
+
+        function showAddMarks() {
+            showScreen('addMarksForm');
+            document.getElementById('marksRollNumber').value = '';
+            document.getElementById('englishMarks').value = '';
+            document.getElementById('scienceMarks').value = '';
+            document.getElementById('malayalamMarks').value = '';
+            document.getElementById('historyMarks').value = '';
+        }
+
+        function addMarks() {
+            const rollNum = parseInt(document.getElementById('marksRollNumber').value);
+            const english = parseInt(document.getElementById('englishMarks').value);
+            const science = parseInt(document.getElementById('scienceMarks').value);
+            const malayalam = parseInt(document.getElementById('malayalamMarks').value);
+            const history = parseInt(document.getElementById('historyMarks').value);
+            const errorDiv = document.getElementById('addMarksError');
+            const successDiv = document.getElementById('addMarksSuccess');
+
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+
+            if (isNaN(rollNum)) {
+                errorDiv.textContent = "Choose numbers only for Roll Number.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const student = school.find_student(rollNum);
+            if (student === null) {
+                errorDiv.textContent = "Student not found.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (isNaN(english) || isNaN(science) || isNaN(malayalam) || isNaN(history)) {
+                errorDiv.textContent = "Type Only Numbers for marks.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (english < 0 || english > 100 || science < 0 || science > 100 || 
+                malayalam < 0 || malayalam > 100 || history < 0 || history > 100) {
+                errorDiv.textContent = "Marks should be between 0 and 100.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            add_marks(student, english, science, malayalam, history);
+            successDiv.textContent = "Marks Added to the Student.";
+            successDiv.classList.remove('hidden');
+
+            // Clear form
+            document.getElementById('marksRollNumber').value = '';
+            document.getElementById('englishMarks').value = '';
+            document.getElementById('scienceMarks').value = '';
+            document.getElementById('malayalamMarks').value = '';
+            document.getElementById('historyMarks').value = '';
+        }
+
+        function showViewReportCard() {
+            showScreen('viewReportCardForm');
+            document.getElementById('viewRollNumber').value = '';
+            document.getElementById('reportCardDisplay').innerHTML = '';
+        }
+
+        function viewReportCard() {
+            const rollNum = parseInt(document.getElementById('viewRollNumber').value);
+            const errorDiv = document.getElementById('viewReportCardError');
+            const displayDiv = document.getElementById('reportCardDisplay');
+
+            errorDiv.classList.add('hidden');
+            displayDiv.innerHTML = '';
+
+            if (isNaN(rollNum)) {
+                errorDiv.textContent = "Choose numbers only.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const student = school.find_student(rollNum);
+            if (student === null) {
+                errorDiv.textContent = "Student not found.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const reportCard = student.Report_Card();
+            displayReportCard(reportCard, displayDiv);
+        }
+
+        function displayReportCard(reportCard, container) {
+            const cardHTML = `
+                <div class="report-card">
+                    <h3>Report Card</h3>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Name:</span>
+                        <span class="report-card-value">${reportCard.name}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Roll Number:</span>
+                        <span class="report-card-value">${reportCard.rollNum}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Class:</span>
+                        <span class="report-card-value">${reportCard.class}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Marks:</span>
+                        <span class="report-card-value"></span>
+                    </div>
+                    <div style="padding-left: 20px;">
+                        ${Object.keys(reportCard.subjects).length > 0 ? 
+                            Object.entries(reportCard.subjects).map(([subject, marks]) => 
+                                `<div class="report-card-item">
+                                    <span class="report-card-label">${subject}:</span>
+                                    <span class="report-card-value">${marks}</span>
+                                </div>`
+                            ).join('') : 
+                            '<div style="color: #999; padding: 10px;">No marks added yet</div>'
+                        }
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Grade:</span>
+                        <span class="report-card-value">${reportCard.grade || 'N/A'}</span>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = cardHTML;
+        }
+
+        function showAllStudents() {
+            showScreen('viewAllStudents');
+            const displayDiv = document.getElementById('allStudentsDisplay');
+            const students = school.view_all_students();
+
+            if (students.length === 0) {
+                displayDiv.innerHTML = '<div class="error">No students found.</div>';
+                return;
+            }
+
+            let html = '';
+            students.forEach(student => {
+                const reportCard = student.Report_Card();
+                html += '<div style="margin-bottom: 20px;">';
+                html += getReportCardHTML(reportCard);
+                html += '</div>';
+            });
+            displayDiv.innerHTML = html;
+        }
+
+        function getReportCardHTML(reportCard) {
+            return `
+                <div class="report-card">
+                    <h3>Report Card</h3>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Name:</span>
+                        <span class="report-card-value">${reportCard.name}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Roll Number:</span>
+                        <span class="report-card-value">${reportCard.rollNum}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Class:</span>
+                        <span class="report-card-value">${reportCard.class}</span>
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Marks:</span>
+                        <span class="report-card-value"></span>
+                    </div>
+                    <div style="padding-left: 20px;">
+                        ${Object.keys(reportCard.subjects).length > 0 ? 
+                            Object.entries(reportCard.subjects).map(([subject, marks]) => 
+                                `<div class="report-card-item">
+                                    <span class="report-card-label">${subject}:</span>
+                                    <span class="report-card-value">${marks}</span>
+                                </div>`
+                            ).join('') : 
+                            '<div style="color: #999; padding: 10px;">No marks added yet</div>'
+                        }
+                    </div>
+                    <div class="report-card-item">
+                        <span class="report-card-label">Grade:</span>
+                        <span class="report-card-value">${reportCard.grade || 'N/A'}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Allow Enter key to submit password
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                authenticate();
+            }
+        });
+    </script>
+</body>
+</html>
